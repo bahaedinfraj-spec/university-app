@@ -1,11 +1,12 @@
 import { useState } from "react";
 import "./App.css";
 import StudentCard from "./components/StudentCard";
+import StudentForm from "./components/StudentForm";
 import Header from "./components/Header";
-import Navbar from "./components/Navbar"; 
+import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+
 function App() {
-  // 1. État pour la liste des étudiants
   const [etudiants, setEtudiants] = useState([
     {
       id: 1,
@@ -45,50 +46,45 @@ function App() {
     },
   ]);
 
-  // 2. État pour la barre de recherche
   const [recherche, setRecherche] = useState("");
+  const [etudiantAModifier, setEtudiantAModifier] = useState(null);
+  const [afficherFormulaire, setAfficherFormulaire] = useState(false);
 
-  // 3. Fonction pour ajouter un étudiant
-  function ajouterEtudiant() {
-    const nouvelEtudiant = {
+  function ajouterEtudiant(nouvelEtudiant) {
+    const etudiantAvecId = {
+      ...nouvelEtudiant,
       id: Date.now(),
-      nom: "Ben Salem",
-      prenom: "Yassine",
-      email: "yassine.bensalem@gmail.com",
-      telephone: "+216 44 444 444",
-      filiere: "Génie Logiciel et Systèmes d'Information",
-      anneeEtude: "2ème année",
-      groupe: "GLSI 1",
-      ville: "Sfax",
-      image: "",
     };
-
-    setEtudiants([...etudiants, nouvelEtudiant]);
+    setEtudiants((anciensEtudiants) => [...anciensEtudiants, etudiantAvecId]);
+    setAfficherFormulaire(false);
   }
 
-  // 4. Fonction pour supprimer un étudiant
   function supprimerEtudiant(id) {
     setEtudiants((anciensEtudiants) =>
       anciensEtudiants.filter((etudiant) => etudiant.id !== id)
     );
-  }
-
-  // 5. Fonction pour modifier le prénom d'un étudiant
-  function modifierEtudiant(id) {
-    const nouveauPrenom = prompt("Saisir le nouveau prénom :");
-
-    if (nouveauPrenom !== null && nouveauPrenom.trim() !== "") {
-      setEtudiants((anciensEtudiants) =>
-        anciensEtudiants.map((etudiant) =>
-          etudiant.id === id
-            ? { ...etudiant, prenom: nouveauPrenom.trim() }
-            : etudiant
-        )
-      );
+    if (etudiantAModifier?.id === id) {
+      setEtudiantAModifier(null);
     }
   }
 
-  // 6. Filtrer les étudiants selon la filière
+  function modifierEtudiant(etudiant) {
+    setEtudiantAModifier(etudiant);
+    setAfficherFormulaire(true);
+  }
+
+  function enregistrerModification(etudiantModifie) {
+    setEtudiants((anciensEtudiants) =>
+      anciensEtudiants.map((etudiant) =>
+        etudiant.id === etudiantAModifier.id
+          ? { ...etudiantModifie, id: etudiant.id }
+          : etudiant
+      )
+    );
+    setEtudiantAModifier(null);
+    setAfficherFormulaire(false);
+  }
+
   const etudiantsFiltres = etudiants.filter((etudiant) =>
     etudiant.filiere.toLowerCase().includes(recherche.toLowerCase())
   );
@@ -99,7 +95,14 @@ function App() {
       <Navbar />
 
       <div className="actions">
-        <button onClick={ajouterEtudiant}>+ Ajouter un étudiant</button>
+        <button
+          onClick={() => {
+            setEtudiantAModifier(null);
+            setAfficherFormulaire((prev) => !prev);
+          }}
+        >
+          {afficherFormulaire ? "Fermer le formulaire" : "+ Ajouter un étudiant"}
+        </button>
 
         <input
           type="text"
@@ -108,6 +111,15 @@ function App() {
           onChange={(e) => setRecherche(e.target.value)}
         />
       </div>
+
+      {afficherFormulaire && (
+        <StudentForm
+          key={etudiantAModifier ? etudiantAModifier.id : "nouveau"}
+          onAjouterEtudiant={ajouterEtudiant}
+          etudiantAModifier={etudiantAModifier}
+          onModifierEtudiant={enregistrerModification}
+        />
+      )}
 
       <div className="container">
         {etudiantsFiltres.map((etudiant) => (
