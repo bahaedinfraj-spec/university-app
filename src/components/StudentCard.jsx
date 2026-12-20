@@ -1,11 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./StudentCard.css";
 
 function StudentCard({ etudiant, onSupprimer, onModifier }) {
-  // État local pour afficher ou masquer les coordonnées (masquées par défaut)
   const [coordonneesVisibles, setCoordonneesVisibles] = useState(false);
 
-  // Fonction pour inverser la visibilité
   function basculerCoordonnees() {
     setCoordonneesVisibles(!coordonneesVisibles);
   }
@@ -23,7 +22,6 @@ function StudentCard({ etudiant, onSupprimer, onModifier }) {
         <strong>Nom & Prénom :</strong> {etudiant.prenom} {etudiant.nom}
       </p>
 
-      {/* Affichage conditionnel avec l'opérateur logique && */}
       {coordonneesVisibles && (
         <>
           <p>
@@ -49,19 +47,21 @@ function StudentCard({ etudiant, onSupprimer, onModifier }) {
       </p>
 
       <div className="card-actions">
-        {/* Bouton avec texte dynamique (opérateur ternaire) */}
         <button onClick={basculerCoordonnees}>
           {coordonneesVisibles
             ? "Masquer les coordonnées"
             : "Afficher les coordonnées"}
         </button>
 
+        <Link to={`/etudiants/${etudiant.id}`} className="btn-details">
+          Détails
+        </Link>
+
         <a href={`mailto:${etudiant.email}`} className="btn-contact">
           Contacter
         </a>
 
-        <button onClick={() => onModifier(etudiant.id)}>Modifier</button>
-
+        <button onClick={() => onModifier(etudiant)}>Modifier</button>
         <button onClick={() => onSupprimer(etudiant.id)}>Supprimer</button>
       </div>
     </div>

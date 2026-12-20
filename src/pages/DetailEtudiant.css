@@ -1,0 +1,35 @@
+.detail-etudiant {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 24px;
+  background-color: #f8f9fa;
+  color: #333;
+  border: 1px solid #d0d7de;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  line-height: 1.6;
+}
+
+.detail-etudiant img {
+  display: block;
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 16px auto;
+}
+
+.retour-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  background-color: #0077b6;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.retour-link:hover {
+  background-color: #333;
+}
